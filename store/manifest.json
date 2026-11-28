@@ -7,6 +7,10 @@
   "permissions": ["storage", "alarms"],
   "host_permissions": ["https://blockedforaireply.com/*"],
   "background": { "service_worker": "reply-list.js" },
+  "web_accessible_resources": [{
+    "resources": ["icons/blocked-for-ai-reply.svg"],
+    "matches": ["https://x.com/*", "https://pro.x.com/*", "https://twitter.com/*"]
+  }],
   "content_scripts": [
     {
       "matches": ["https://x.com/*", "https://pro.x.com/*", "https://twitter.com/*"],

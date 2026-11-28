@@ -4,7 +4,9 @@
 }
 
 .xcf-report-item {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   width: 100%;
   border: 0;
   background: transparent;

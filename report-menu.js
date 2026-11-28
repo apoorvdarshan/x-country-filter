@@ -33,6 +33,11 @@
       button.className = "xcf-report-item";
       button.setAttribute("role", "menuitem");
       button.textContent = "Report to Blocked for AI Reply";
+      const logo = document.createElement("img");
+      logo.src = chrome.runtime.getURL("icons/blocked-for-ai-reply.svg");
+      logo.alt = "";
+      logo.width = logo.height = 22;
+      button.prepend(logo);
       button.addEventListener("click", e => {
         e.stopPropagation();
         window.open("https://blockedforaireply.com/#report-reply=" + encodeURIComponent(url),

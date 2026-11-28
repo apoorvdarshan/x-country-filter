@@ -1,0 +1,9 @@
+<!-- Blocked for AI Reply's shield and rounded tile (blockedforaireply.com/favicon.svg). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="7" fill="#342726"/>
+  <g fill="none" stroke="#e66767" stroke-width="1.35" stroke-linecap="round"
+     stroke-linejoin="round" transform="translate(4 4) scale(1.2)">
+    <path d="M15.298 4.18L10 2.62L4.702 4.18C4.063 4.37 3.625 4.96 3.625 5.62L3.625 9.5C3.625 13.5 6.6 15.68 10 17.38C13.4 15.68 16.375 13.5 16.375 9.5L16.375 5.62C16.375 4.96 15.937 4.37 15.298 4.18Z"/>
+    <path d="M7.4 9.62L9.4 11.82L12.6 7.22"/>
+  </g>
+</svg>

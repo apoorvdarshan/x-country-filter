@@ -41,9 +41,11 @@ Fields on the Package tab that need no action:
 1. Load the extension and open the Home timeline on https://x.com or https://pro.x.com (a logged-in account is required for account-country lookups).
 2. Click the extension icon in the toolbar.
 3. On the Regions tab, check South Asia — matching accounts disappear from For You and selected topic tabs such as Software, Tech, and AI. On the Countries tab, search for India and check it to suppress India alone.
-4. Switch to Following, Notifications, an opened conversation, a profile, or search: those surfaces remain untouched.
+4. Leave the optional AI replies filter off. Switch to Following, Notifications, an opened conversation, a profile, or search: those surfaces remain untouched.
 5. Back in a recommended Home feed, the signed-in account's own posts and posts mentioning it remain visible automatically. Username exceptions and accounts you follow remain visible too.
-6. Detection checks X's "Account based in" metadata first, then falls back to profile location and conservative on-page signals. Weak and conflicting evidence stays visible.
+6. Open the AI replies tab. Turn on “Hide listed AI reply accounts” and verify the download status. This filter works independently of country selections. Turn it off to restore listed posts.
+7. Open a post’s More menu and choose “Report to Blocked for AI Reply”. Verify the source form opens with the post link; do not send a test report.
+8. Detection checks X's "Account based in" metadata first, then falls back to profile location and conservative on-page signals. Weak and conflicting evidence stays visible.
 ```
 
 ---
@@ -77,16 +79,17 @@ No analytics, no tracking, and no developer-controlled servers. The signed-in us
 
 FEATURES
 • 10 regions and 249 countries and areas, with instant search
-• Your signed-in account's own posts always remain visible
-• Posts that directly mention your signed-in username remain visible
+• Country filters skip your own posts
+• Country filters skip posts that mention you directly
 • Username exceptions override every country and region filter
-• Accounts you follow remain visible automatically
+• Protect followed accounts from country filters
 • Works in X and X Pro's For You and selected topic feeds
 • Works in every X display language
 • Optional: hide posts and replies across X using the hourly updated list from Blocked for AI Reply (https://blockedforaireply.com/)
+• Open a post’s menu to report a suspected AI reply using the source’s prefilled form; you review and submit it yourself
 • Confidence scoring reduces false positives
 • Live counts for selected regions and countries
-• "Uncheck all" to reset instantly
+• “Clear countries & regions” resets location selections
 • Open source: github.com/apoorvdarshan/x-country-filter
 ```
 
@@ -110,11 +113,11 @@ English
 | Asset | File | Notes |
 |---|---|---|
 | Store icon | `store-assets/store-icon-128.png` | 128×128 prohibition-mark logo with transparent outer corners |
-| Screenshot 1 (hero, upload first) | `store-assets/screenshot-1-hero-1280x800.png` | logo, tagline, For You feed with a hidden post, and the Regions popup |
-| Screenshot 2 (choices) | `store-assets/screenshot-2-choices-1280x800.png` | 249 countries, 10 regions, Regions and Countries search popups |
+| Screenshot 1 (hero, upload first) | `store-assets/screenshot-1-hero-1280x800.png` | Regions tab with South Asia selected |
+| Screenshot 2 (choices) | `store-assets/screenshot-2-choices-1280x800.png` | Countries tab showing search results and selections |
 | Screenshot 3 (exceptions) | `store-assets/screenshot-3-exceptions-1280x800.png` | signed-in account, followed accounts, and username exceptions |
-| Screenshot 4 (languages) | `store-assets/screenshot-4-languages-1280x800.png` | works in every X display language |
-| Screenshot 5 (privacy) | `store-assets/screenshot-5-privacy-1280x800.png` | no developer servers, no tracking, x.com and X Pro |
+| Screenshot 4 (AI replies) | `store-assets/screenshot-4-ai-replies-1280x800.png` | optional community list and source credit |
+| Screenshot 5 (reporting) | `store-assets/screenshot-5-reporting-1280x800.png` | post menu report action and prefilled-form workflow |
 | Small promo tile (optional) | — not made yet | 440×280 PNG, improves discovery placement |
 
 ### Global assets
@@ -143,7 +146,7 @@ English
 ### Single purpose
 
 ```
-Hides posts in recommended Home feeds on x.com, including X Pro at pro.x.com, from countries or regions the user selects.
+Filters posts on X and X Pro using selected countries or regions, or an optional community-maintained list of AI reply accounts. Users can open the list provider’s form to suggest an account for review.
 ```
 
 ### Permission justification — `storage`

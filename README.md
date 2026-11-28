@@ -52,15 +52,15 @@ Support the project: [star it on GitHub](https://github.com/apoorvdarshan/x-coun
       <img src="store-assets/screenshot-2-choices-1280x800.png" width="100%" alt="249 countries and 10 regions, with country search">
     </td>
     <td width="50%">
-      <img src="store-assets/screenshot-3-exceptions-1280x800.png" width="100%" alt="Your posts, mentions, followed accounts and saved usernames always stay visible">
+      <img src="store-assets/screenshot-3-exceptions-1280x800.png" width="100%" alt="Exceptions tab showing followed accounts and a saved username">
     </td>
   </tr>
   <tr>
     <td width="50%">
-      <img src="store-assets/screenshot-4-languages-1280x800.png" width="100%" alt="Works in every X display language">
+      <img src="store-assets/screenshot-4-ai-replies-1280x800.png" width="100%" alt="AI replies tab with the optional Blocked for AI Reply community list">
     </td>
     <td width="50%">
-      <img src="store-assets/screenshot-5-privacy-1280x800.png" width="100%" alt="Private by design: no developer servers, no tracking, runs on x.com and X Pro">
+      <img src="store-assets/screenshot-5-reporting-1280x800.png" width="100%" alt="Report to Blocked for AI Reply from a post menu">
     </td>
   </tr>
 </table>

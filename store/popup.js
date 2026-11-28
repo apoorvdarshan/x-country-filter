@@ -1,4 +1,5 @@
 const DEFAULTS = {
+  hideListedReplies: false,
   enabled: true,
   hidden: [],
   hiddenRegions: [],
@@ -40,7 +41,7 @@ function refresh() {
     summary.textContent = "Filter is off — nothing is suppressed";
     summary.classList.remove("active");
   } else if (total === 0) {
-    summary.textContent = "Choose regions or countries to suppress";
+    summary.textContent = settings.hideListedReplies ? "Community account filter is on" : "Choose regions or countries to suppress";
     summary.classList.remove("active");
   } else {
     summary.textContent = "Suppressing " + [
@@ -60,6 +61,9 @@ function refresh() {
   $("exception-count").textContent = String(exceptionCount);
   $("exception-count").hidden = exceptionCount === 0;
   $("protect-following").checked = settings.protectFollowing;
+  $("hide-listed").checked = settings.hideListedReplies;
+  $("hide-listed").closest("label").classList.toggle("on", settings.hideListedReplies);
+  $("list-status").hidden = !settings.enabled || !settings.hideListedReplies;
   $("following-rule").classList.toggle("on", settings.protectFollowing);
   $("clear").hidden = total === 0;
 }
@@ -192,6 +196,20 @@ chrome.storage.sync.get(DEFAULTS, value => {
 });
 
 $("enabled").addEventListener("change", event => save({ enabled: event.target.checked }));
+$("hide-listed").addEventListener("change", event => save({ hideListedReplies: event.target.checked }));
+
+function showListStatus() {
+  chrome.storage.local.get(["replyListUpdated", "replyListFailed"], state => {
+    const updated = state.replyListUpdated
+      ? "Last updated: " + new Date(state.replyListUpdated).toLocaleString() + "."
+      : "Waiting for first download.";
+    $("list-status").textContent = (state.replyListFailed ? "Refresh failed. " : "") + updated;
+  });
+}
+showListStatus();
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && (changes.replyListUpdated || changes.replyListFailed)) showListStatus();
+});
 
 $("protect-following").addEventListener("change", event => {
   save({ protectFollowing: event.target.checked });

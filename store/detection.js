@@ -319,6 +319,7 @@ globalThis.XCF_DETECTION = (() => {
       : [];
     return {
       enabled: typeof source.enabled === "boolean" ? source.enabled : true,
+      hideListedReplies: source.hideListedReplies === true,
       hidden,
       hiddenRegions,
       exemptHandles,

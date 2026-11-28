@@ -226,6 +226,7 @@ assert.deepEqual(
   }))),
   {
     enabled: true,
+    hideListedReplies: false,
     hidden: ["IN"],
     hiddenRegions: ["SOUTH_ASIA"],
     exemptHandles: ["allowed_user"],
@@ -312,7 +313,7 @@ assert.equal(
   fs.readFileSync("store/feed.js", "utf8"),
   "developer and store builds must share identical feed rules"
 );
-for (const file of ["popup.html", "popup.css", "popup.js"]) {
+for (const file of ["popup.html", "popup.css", "popup.js", "reply-list.js", "report-form.js", "report-menu.js"]) {
   assert.equal(
     fs.readFileSync(file, "utf8"),
     fs.readFileSync(`store/${file}`, "utf8"),
@@ -330,7 +331,7 @@ for (const url of [
 }
 for (const file of ["manifest.json", "store/manifest.json"]) {
   const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
-  assert.equal(manifest.version, "1.7.0");
+  assert.equal(manifest.version, "1.8.0");
   assert.equal(manifest.content_scripts[0].js[0], "country-catalog.js");
   const scripts = manifest.content_scripts[0].js;
   assert.ok(scripts.indexOf("feed.js") < scripts.indexOf("content.js"), "content.js depends on feed.js");
@@ -340,6 +341,7 @@ const storeManifest = JSON.parse(fs.readFileSync("store/manifest.json", "utf8"))
 for (const file of [
   ...storeManifest.content_scripts[0].js,
   ...storeManifest.content_scripts[0].css,
+  storeManifest.background.service_worker,
   "popup.html", "popup.js", "popup.css"
 ]) {
   assert.ok(storeListing.includes(" " + file), `the store packaging command must include ${file}`);
@@ -402,6 +404,7 @@ function smokeContentScript(directory) {
     }
   };
   context.globalThis = context;
+  context.document.addEventListener = () => {};
   vm.createContext(context);
   // Load scripts exactly as the manifest injects them.
   const manifest = JSON.parse(fs.readFileSync(directory + "manifest.json", "utf8"));
@@ -526,8 +529,8 @@ function runContentScenario({
               viewer: viewerHandle,
               entries: { test_author: { ...cached, ts: Date.now() } }
             }
-          } : key === "xcfHomeTimelineLabels" && learnedLabels
-            ? { xcfHomeTimelineLabels: learnedLabels }
+          } : Array.isArray(key) && key.includes("replyList")
+            ? { xcfHomeTimelineLabels: learnedLabels, replyList: ["test_author"] }
             : {}),
           set: value => stored.push(value)
         },
@@ -541,6 +544,7 @@ function runContentScenario({
   };
   context.globalThis = context;
   vm.createContext(context);
+  context.document.addEventListener = () => {};
   const manifest = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
   for (const file of manifest.content_scripts[0].js) {
     vm.runInContext(fs.readFileSync(file, "utf8"), context, { filename: file });
@@ -813,3 +817,11 @@ runContentScenario({
 });
 
 console.log("Detection tests passed");
+
+for (const enabled of [true, false]) {
+  runContentScenario({
+    settings: { enabled, hideListedReplies: true },
+    surface: "reply",
+    expectedHidden: enabled
+  });
+}

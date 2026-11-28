@@ -19,9 +19,13 @@ Chrome extension (Manifest V3) that hides posts from countries or regions you pi
 the recommended Home feeds on **x.com**, including **X Pro** at **pro.x.com**.
 It works in **For You** and selected topic tabs such as Software, Tech, and AI.
 The **Following** tab, notifications, opened conversations and replies, profiles,
-and search results stay untouched.
+and search results stay untouched by country filters.
 
-Need an override? Your signed-in account is always protected, so your own posts
+The separate **Hide listed AI reply accounts** switch hides posts and replies across X from usernames listed by [Blocked for AI Reply](https://blockedforaireply.com/). It is off by default and works without selecting a country. It takes precedence over country exceptions. While enabled, the extension downloads the public list on activation and hourly, matches authors locally, and keeps the last successful list if the source is unavailable. Turning it off restores posts; it never changes your X block list.
+
+To report a suspected automated reply, open the post’s **⋯** menu and choose **Report to Blocked for AI Reply**. The source’s review form opens with the post link filled in. You decide whether to submit; reporting does not immediately hide or list an account.
+
+Need a country-filter override? Your signed-in account is always protected, so your own posts
 remain visible. Direct mentions of your username stay visible too. You can also
 add X usernames under **Exceptions**, or leave **Accounts you follow** enabled.
 All four override every country and region filter.
@@ -182,7 +186,7 @@ GitHub Actions runs the same suites on every push and pull request.
 
 - X's region labels are broader than countries; selecting a region intentionally
   suppresses every country or area assigned to that region
-- Filtering is intentionally limited to recommended Home feeds and never runs
+- Country filtering is intentionally limited to recommended Home feeds and never runs
   in Following, notifications, opened conversations, profiles, or search
 - Any X display language works. Outside English, the Following tab is
   recognized as the second Home tab, and X Pro recognizes a translated Home

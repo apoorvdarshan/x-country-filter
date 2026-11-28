@@ -2,3 +2,18 @@
 .xcf-hidden {
   display: none !important;
 }
+
+.xcf-report-item {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  padding: 12px 16px;
+  font: bold 15px system-ui, sans-serif;
+  cursor: pointer;
+}
+.xcf-report-item:hover, .xcf-report-item:focus-visible {
+  background: rgba(128, 128, 128, 0.15);
+}

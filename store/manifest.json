@@ -1,15 +1,22 @@
 {
   "manifest_version": 3,
   "name": "Country Filter for X (Twitter)",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Hide posts from selected countries or regions in X's recommended Home feeds.",
   "homepage_url": "https://apoorvdarshan.com",
-  "permissions": ["storage"],
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["https://blockedforaireply.com/*"],
+  "background": { "service_worker": "reply-list.js" },
   "content_scripts": [
     {
       "matches": ["https://x.com/*", "https://pro.x.com/*", "https://twitter.com/*"],
-      "js": ["country-catalog.js", "countries.js", "detection.js", "feed.js", "account-location.js", "content.js"],
+      "js": ["country-catalog.js", "countries.js", "detection.js", "feed.js", "account-location.js", "content.js", "report-menu.js"],
       "css": ["content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://blockedforaireply.com/"],
+      "js": ["report-form.js"],
       "run_at": "document_idle"
     }
   ],

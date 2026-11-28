@@ -11,14 +11,14 @@ Live listing: https://chromewebstore.google.com/detail/country-filter-for-x-twit
 
 ## Build → Package
 
-Upload: `dist/country-filter-for-x-1.7.0.zip`
+Upload: `dist/country-filter-for-x-1.8.0.zip`
 
 Rebuild after any change under `store/`:
 
 ```sh
 mkdir -p dist
-cd store && zip -qr ../dist/country-filter-for-x-1.7.0.zip \
-  manifest.json country-catalog.js countries.js detection.js feed.js account-location.js content.js content.css \
+cd store && zip -qr ../dist/country-filter-for-x-1.8.0.zip \
+  manifest.json report-menu.js report-form.js reply-list.js country-catalog.js countries.js detection.js feed.js account-location.js content.js content.css \
   popup.html popup.js popup.css icons -x '.*'
 ```
 
@@ -67,13 +67,13 @@ Hide posts from selected countries or regions in X's recommended Home feeds.
 ```
 Hide posts from countries or regions you pick — a simple blocklist for X's recommended Home feeds.
 
-Choose a region or search the complete country-and-area catalog in the popup, and matching posts disappear from For You and selected topic tabs such as Software, Tech, and AI. Following, notifications, opened conversations and replies, profiles, and search stay untouched. Uncheck a filter and the posts come right back. Selecting a region suppresses both broad X region labels and exact countries within that region.
+Choose a region or search the complete country-and-area catalog in the popup, and matching posts disappear from For You and selected topic tabs such as Software, Tech, and AI. Country filters leave Following, notifications, conversations, profiles, and search untouched. Uncheck a filter and the posts come right back. Selecting a region suppresses both broad X region labels and exact countries within that region.
 
 HOW IT WORKS
 The extension protects your signed-in account, checks manual username exceptions, and checks whether you follow an account before hiding it. It then uses X's public "Account based in" metadata for post authors. Both exact countries and broad regions such as "South Asia" are supported, with public profile location and conservative on-page signals as fallbacks. A single keyword and weak or conflicting evidence stay visible.
 
 PRIVACY
-No analytics, no tracking, and no developer-controlled servers. The signed-in username and public author handles are read only from X; results are cached locally with shorter lifetimes for profile-only and empty lookups, and scoped to the signed-in username. Your settings stay in your browser, and the extension only runs on x.com, pro.x.com, and twitter.com.
+No analytics, no tracking, and no developer-controlled servers. The signed-in username and public author handles are read only from X; results are cached locally with shorter lifetimes for profile-only and empty lookups, and scoped to the signed-in username. Your settings stay in your browser, and post filtering runs on x.com, pro.x.com, and twitter.com.
 
 FEATURES
 • 10 regions and 249 countries and areas, with instant search
@@ -83,7 +83,7 @@ FEATURES
 • Accounts you follow remain visible automatically
 • Works in X and X Pro's For You and selected topic feeds
 • Works in every X display language
-• Following, notifications, conversations, profiles, and search stay untouched
+• Optional: hide posts and replies across X using the hourly updated list from Blocked for AI Reply (https://blockedforaireply.com/)
 • Confidence scoring reduces false positives
 • Live counts for selected regions and countries
 • "Uncheck all" to reset instantly
@@ -138,6 +138,8 @@ English
 
 ## Privacy tab
 
+`alarms` schedules hourly refreshes of the optional public account list. The blockedforaireply.com host permission allows the extension worker to download `/api/usernames.txt` without cookies when enabled. No post contents or viewed handles are sent during refresh. A content script on the provider homepage fills the report form only when opened with a report link. Submission is manual.
+
 ### Single purpose
 
 ```
@@ -153,7 +155,7 @@ Saves the user's settings: the on/off state, countries or regions chosen to hide
 ### Permission justification — host permission (x.com, pro.x.com, twitter.com content scripts)
 
 ```
-The extension needs to run on x.com, pro.x.com, and twitter.com to identify the signed-in username, read post author handles, request those authors' public "Account based in," profile-location, and followed-account relationship metadata from X's own API, inspect displayed post text and language as fallback signals, and hide posts matching the user's filters unless an exception applies. It does not run anywhere else and sends nothing to a developer-controlled server.
+The extension needs to run on x.com, pro.x.com, and twitter.com to identify the signed-in username, read post author handles, request those authors' public "Account based in," profile-location, and followed-account relationship metadata from X's own API, inspect displayed post text and language as fallback signals, and hide posts matching the user's filters unless an exception applies. The post filter does not run anywhere else and sends nothing to a developer-controlled server.
 ```
 
 ### Are you using remote code?

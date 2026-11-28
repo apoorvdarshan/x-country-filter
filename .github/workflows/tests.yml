@@ -31,3 +31,4 @@ jobs:
       - run: node tests/detection.test.js
       - run: node tests/account-location.test.js
       - run: node tests/feed.test.js
+      - run: node --test tests/reply-list.test.js

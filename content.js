@@ -5,6 +5,7 @@
   "use strict";
 
   const DEFAULTS = {
+    hideListedReplies: false,
     enabled: true,
     hidden: [],
     hiddenRegions: [],
@@ -36,6 +37,7 @@
 
   let settings = normalizeSettings(DEFAULTS);
   let homeLabels = [];
+  let listedHandles = new Set();
   let accountLocations = null;
   let observer = null;
   let articleTimer = null;
@@ -171,6 +173,10 @@
   function applyToArticle(article, scan) {
     const cell = article.closest('div[data-testid="cellInnerDiv"]') || article;
     clearDetectionData(cell);
+    if (settings.enabled && settings.hideListedReplies && listedHandles.has(getAuthorHandle(article))) {
+      cell.classList.add("xcf-hidden");
+      return;
+    }
     if (!filteringActive()) return;
     if (!isFilteredHomeFeed(article, scan.page)) {
       if (scan.page.hasProfileHeader && isProfileTimeline(article)) {
@@ -352,7 +358,8 @@
 
   chrome.storage.sync.get(DEFAULTS, value => {
     settings = normalizeSettings(value);
-    chrome.storage.local.get(HOME_LABELS_KEY, stored => {
+    chrome.storage.local.get([HOME_LABELS_KEY, "replyList"], stored => {
+      listedHandles = new Set(stored.replyList || []);
       homeLabels = sanitizeHomeLabels(stored && stored[HOME_LABELS_KEY]);
       start();
     });
@@ -376,6 +383,10 @@
 
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === "local") {
+      if (changes.replyList) {
+        listedHandles = new Set(changes.replyList.newValue || []);
+        if (accountLocations && settings.enabled && settings.hideListedReplies) scanAll();
+      }
       if (changes.xcfLocCache && accountLocations) {
         accountLocations.mergeStored(changes.xcfLocCache.newValue);
       }

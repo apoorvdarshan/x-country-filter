@@ -1,10 +1,10 @@
 # Privacy Policy — Country Filter for X
 
-**Last updated: November 3, 2026**
+**Last updated: November 29, 2026**
 
 Country Filter for X ("the extension") is a browser extension that hides posts
 in X/Twitter's recommended Home feeds on x.com, including X Pro at pro.x.com,
-from countries or regions the user selects. It does not filter Following,
+from countries or regions the user selects. Country filtering does not affect Following,
 notifications, opened conversations and replies, profiles, or search results.
 
 ## Data collection
@@ -12,7 +12,9 @@ notifications, opened conversations and replies, profiles, or search results.
 **The extension sends no data to the developer and uses no developer-controlled
 server. It does not sell or share data with outside services.**
 
-- Your settings (on/off state, selected countries or regions, username
+- If you enable the separate AI reply account filter, the extension downloads the public username list from [Blocked for AI Reply](https://blockedforaireply.com/) on activation and hourly. The source receives a normal web request (including your IP address), without cookies, viewed usernames, or post contents. The downloaded list is cached locally and matched against post authors across X.
+- Choosing **Report to Blocked for AI Reply** opens that service with the selected public post URL in the link fragment and fills its form. The extension does not submit the form or supply your username. If you send it, the source receives the report under its own policies.
+- Your settings (on/off states for the extension and account list, selected countries or regions, username
   exceptions, and followed-account protection preference) are stored using
   Chrome's built-in extension storage (`chrome.storage`), which stays in your
   browser and your Chrome profile sync — the developer has no access to it.
@@ -33,7 +35,7 @@ server. It does not sell or share data with outside services.**
   checks, and scoring happen locally in your browser.
 - The extension has no analytics, no tracking, no ads, and makes no network
   requests to any developer-controlled server. It cannot read your browsing
-  history and only runs on x.com, pro.x.com, and twitter.com.
+  history and filters only on x.com, pro.x.com, and twitter.com. Its form helper runs on the list provider’s homepage for report links.
 - To remain compatible when X rotates its private operation identifiers, the
   extension may read the URLs of resources already loaded by the current X tab
   and reuse observed `AboutAccountQuery` and `UserByScreenName` identifiers.

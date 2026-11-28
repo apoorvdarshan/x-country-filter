@@ -41,12 +41,13 @@ function refresh() {
     summary.textContent = "Filter is off — nothing is suppressed";
     summary.classList.remove("active");
   } else if (total === 0) {
-    summary.textContent = settings.hideListedReplies ? "Community account filter is on" : "Choose regions or countries to suppress";
-    summary.classList.remove("active");
+    summary.textContent = settings.hideListedReplies ? "Filtering listed AI reply accounts" : "Choose a filter to hide posts";
+    summary.classList.toggle("active", settings.hideListedReplies);
   } else {
-    summary.textContent = "Suppressing " + [
+    summary.textContent = "Filtering: " + [
       countLabel(regionCount, "region", "regions"),
-      countLabel(countryCount, "country", "countries")
+      countLabel(countryCount, "country", "countries"),
+      settings.hideListedReplies ? "AI reply list" : ""
     ].filter(Boolean).join(" · ");
     summary.classList.add("active");
   }
@@ -169,13 +170,13 @@ function showPanel(name) {
     const active = tab.dataset.panel === name;
     tab.classList.toggle("active", active);
     tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+    $(tab.getAttribute("aria-controls")).hidden = !active;
   });
-  for (const panel of ["regions", "countries", "exceptions"]) {
-    $(panel + "-panel").hidden = name !== panel;
-  }
 }
 
 const tabs = [...document.querySelectorAll(".filter-tab")];
+showPanel("regions");
 tabs.forEach((tab, index) => {
   tab.addEventListener("click", () => showPanel(tab.dataset.panel));
   tab.addEventListener("keydown", event => {

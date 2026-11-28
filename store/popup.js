@@ -20,9 +20,12 @@ function save(patch) {
     Object.keys(patch).map(key => [key, settings[key]])
   );
   chrome.storage.sync.set(normalizedPatch, () => {
+    const failed = Boolean(chrome.runtime.lastError);
+    $("save-message").textContent = failed ? "Not saved. Reopen and try again." : "Saved";
+    $("status").classList.toggle("failed", failed);
     $("status").classList.add("show");
     clearTimeout(statusTimer);
-    statusTimer = setTimeout(() => $("status").classList.remove("show"), 1200);
+    if (!failed) statusTimer = setTimeout(() => $("status").classList.remove("show"), 1200);
   });
   refresh();
 }
@@ -39,7 +42,7 @@ function refresh() {
   const summary = $("summary");
 
   if (!settings.enabled) {
-    summary.textContent = "Filter is off — nothing is suppressed";
+    summary.textContent = "Paused · You can still edit your filters";
     summary.classList.remove("active");
   } else if (total === 0) {
     summary.textContent = settings.hideListedReplies ? "Filtering listed AI reply accounts" : "Choose a filter to hide posts";
@@ -53,9 +56,6 @@ function refresh() {
     summary.classList.add("active");
   }
 
-  for (const id of ["regions", "countries"]) {
-    $(id).classList.toggle("off", !settings.enabled);
-  }
   for (const [id, count] of [["region-count", regionCount], ["country-count", countryCount]]) {
     $(id).textContent = String(count);
     $(id).hidden = count === 0;
@@ -261,6 +261,12 @@ $("exception-input").addEventListener("input", () => {
 });
 
 $("country-search").addEventListener("input", filterCountries);
+$("reset-search").addEventListener("click", () => {
+  const search = $("country-search");
+  search.value = "";
+  filterCountries();
+  search.focus();
+});
 
 $("clear").addEventListener("click", () => {
   save({ hidden: [], hiddenRegions: [] });

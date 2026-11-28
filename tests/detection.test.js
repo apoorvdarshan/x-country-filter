@@ -495,7 +495,15 @@ function runContentScenario({
     ...(viewerHandle
       ? [el("button", { "data-testid": "SideNav_AccountSwitcher_Button" }, [], "Viewer@" + viewerHandle)]
       : []),
-    el("div", {}, [column])
+    el("div", {}, [
+      ...(profile?.neighbor ? [el("div", {}, [
+        el("div", { "data-testid": "UserName" }),
+        el("div", { "data-testid": "UserLocation" }, [], "India"),
+        el("button", { "data-testid": "42-follow", "aria-label": "Follow @test_author" }),
+        timelineSection("Timeline: Neighbor’s posts", el("div"))
+      ])] : []),
+      column
+    ])
   ]);
 
   const stored = [];
@@ -817,6 +825,14 @@ runContentScenario({
 });
 
 console.log("Detection tests passed");
+
+runContentScenario({
+  settings: { hidden: ["IN"] },
+  viewerHandle: "viewer_account",
+  profile: { location: "", following: null, path: "/i/decks/123", neighbor: true },
+  expectedHidden: false,
+  expectedProfileCountry: null
+});
 
 for (const enabled of [true, false]) {
   runContentScenario({

@@ -50,7 +50,10 @@
       <input id="country-search" type="search" placeholder="Search countries and areas"
         aria-label="Search countries and areas" autocomplete="off" spellcheck="false">
     </label>
-    <p id="country-empty" class="empty-state" hidden>No matching country or area.</p>
+    <div id="country-empty" class="empty-state" hidden>
+      <p>No matching country or area.</p>
+      <button id="reset-search" type="button" class="clear">Show all countries</button>
+    </div>
     <div id="countries" class="grid country-grid"></div>
   </section>
   <section id="exceptions-panel" role="tabpanel" aria-labelledby="exceptions-tab" hidden>
@@ -105,7 +108,7 @@
   </section>
 
   <footer>
-    <span id="status" class="status" role="status">Saved<span class="tick"></span></span>
+    <span id="status" class="status" role="status"><span id="save-message"></span><span class="tick"></span></span>
     <button id="clear" class="clear" hidden>Clear countries &amp; regions</button>
   </footer>
   <nav class="support-rail" aria-label="Support and feedback">

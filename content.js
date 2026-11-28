@@ -105,40 +105,14 @@
     if (!handle) return null;
     const route = page.path.match(/^\/([A-Za-z0-9_]{1,15})(?:\/|$)/);
     const routeMatches = route && normalizeHandle(route[1]) === normalizeHandle(handle);
-    const roots = [];
-    const profileRoot = profileRootFor(article);
-    if (profileRoot) roots.push(profileRoot);
-    const primary = article.closest('[data-testid="primaryColumn"]');
-    if (primary && !roots.includes(primary)) roots.push(primary);
-    for (let node = article.parentElement; node && node !== document.body; node = node.parentElement) {
-      if (typeof node.querySelector === "function" &&
-          node.querySelector('[data-testid="UserLocation"]') && !roots.includes(node)) {
-        roots.push(node);
-      }
-    }
-    if (routeMatches && !roots.includes(document)) roots.push(document);
-
-    for (const root of roots) {
-      const locationElement = root.querySelector('[data-testid="UserLocation"]');
-      const profileLocation = locationElement
-        ? String(locationElement.textContent || "").trim()
-        : "";
-      const resolved = resolveLocationToCountry(profileLocation);
-
-      const following = profileRelationship(root, handle);
-
-      // A matching relationship button safely binds a profile column on X Pro,
-      // whose deck URL does not contain the opened profile's handle.
-      if (!routeMatches && typeof following !== "boolean") continue;
-      if (!resolved.country && typeof following !== "boolean") continue;
-      return {
-        profileLocation,
-        country: resolved.country,
-        matchedPlace: resolved.matchedPlace,
-        following
-      };
-    }
-    return null;
+    const root = profileRootFor(article);
+    if (!root) return null;
+    const following = profileRelationship(root, handle);
+    if (!routeMatches && typeof following !== "boolean") return null;
+    const locationElement = root.querySelector('[data-testid="UserLocation"]');
+    const profileLocation = String(locationElement?.textContent || "").trim();
+    if (!resolveLocationToCountry(profileLocation).country && typeof following !== "boolean") return null;
+    return { profileLocation, following };
   }
 
   // Opened profiles are never filtered, but their visible location and

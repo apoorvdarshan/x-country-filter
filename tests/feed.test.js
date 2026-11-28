@@ -84,6 +84,13 @@ function deckHome(label) {
   return home;
 }
 const deckPage = { path: "/i/decks/123", uiLanguage: "es", homeLabels: [] };
+const loadingColumnPost = post();
+el("body", {}, [el("div", {}, [
+  el("div", {}, [timeline(ENGLISH_LABEL, loadingColumnPost)]),
+  el("div", {}, [tabs(SPANISH_TABS, 0), timeline(ENGLISH_LABEL, post())])
+])]);
+assert.equal(feed.isFilteredHomeFeed(loadingColumnPost, deckPage), false,
+  "a column without a selected tab cannot borrow For You from its neighbor");
 assert.equal(feed.isFilteredHomeFeed(deckHome(SPANISH_LABEL), deckPage), false,
   "an unknown translated column must fail open");
 assert.equal(

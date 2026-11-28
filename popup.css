@@ -352,7 +352,6 @@ h2 { margin-bottom: 6px; font-size: 16px; letter-spacing: -0.025em; }
   gap: 4px 6px;
   transition: opacity 0.25s, filter 0.25s;
 }
-.grid.off { opacity: 0.35; filter: saturate(0.2); pointer-events: none; }
 
 .country-grid {
   max-height: 250px;
@@ -504,6 +503,8 @@ footer {
   transition: opacity 0.2s, transform 0.2s;
 }
 .status.show { opacity: 1; transform: none; }
+.status.failed { color: #ff929a; }
+.status.failed .tick { display: none; }
 .status .tick {
   width: 4px; height: 8px;
   border: solid #aaa; border-width: 0 1.5px 1.5px 0;

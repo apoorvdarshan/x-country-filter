@@ -86,9 +86,15 @@ globalThis.XCF_FEED = (() => {
     if (!timeline) return false;
     for (let root = timeline; root && !isTag(root, "body"); root = root.parentElement) {
       if (typeof root.querySelectorAll !== "function") continue;
-      const selected = [...root.querySelectorAll('[role="tab"][aria-selected="true"]')];
-      if (selected.length === 1) return !isFollowingTab(selected[0], page.uiLanguage);
-      if (selected.length > 1) return false;
+      // A deck-wide ancestor can contain a selected tab from a different
+      // column while this column's tabs are still loading.
+      const selected = root.querySelectorAll('[role="tab"][aria-selected="true"]');
+      if (!selected.length) continue;
+      if (selected.length > 1 ||
+          (DECK_PATH_RE.test(page.path) && root.querySelectorAll('section[role="region"]').length > 1)) {
+        return false;
+      }
+      return !isFollowingTab(selected[0], page.uiLanguage);
     }
     return false;
   }

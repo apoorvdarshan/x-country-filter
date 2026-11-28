@@ -390,11 +390,6 @@ h2 { margin-bottom: 6px; font-size: 16px; letter-spacing: -0.025em; }
   cursor: pointer;
   white-space: nowrap; overflow: hidden;
   transition: background 0.15s, border-color 0.15s;
-  animation: row-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-@keyframes row-in {
-  from { opacity: 0; transform: translateY(5px); }
-  to   { opacity: 1; transform: none; }
 }
 .grid label:hover { background: rgba(255, 255, 255, 0.05); }
 .grid label.on {
@@ -417,12 +412,6 @@ h2 { margin-bottom: 6px; font-size: 16px; letter-spacing: -0.025em; }
 label.on .box {
   background: var(--red);
   border-color: var(--red);
-  animation: pop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-@keyframes pop {
-  0% { transform: scale(0.8); }
-  60% { transform: scale(1.12); }
-  100% { transform: scale(1); }
 }
 .box::after {
   content: ""; position: absolute;
@@ -430,7 +419,6 @@ label.on .box {
   width: 4px; height: 8px;
   border: solid #fff; border-width: 0 2px 2px 0;
   transform: rotate(45deg) scale(0);
-  transition: transform 0.15s 0.05s;
 }
 label.on .box::after { transform: rotate(45deg) scale(1); }
 .grid input:focus-visible ~ .box { outline: 2px solid var(--blue); outline-offset: 2px; }

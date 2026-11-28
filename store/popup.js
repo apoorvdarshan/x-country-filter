@@ -11,7 +11,8 @@ const $ = id => document.getElementById(id);
 const { normalizeHandle, normalizeSettings } = XCF_DETECTION;
 let settings = normalizeSettings(DEFAULTS);
 let statusTimer = null;
-let countryQuery = "";
+let settingsLoaded = false;
+const countrySearchTerms = new Map();
 
 function save(patch) {
   settings = normalizeSettings({ ...settings, ...patch });
@@ -71,16 +72,18 @@ function refresh() {
 
 function renderGrid(gridId, entries, settingKey, markerClass, markerText, sortByName = false) {
   const grid = $(gridId);
-  grid.innerHTML = "";
+  const rows = document.createDocumentFragment();
 
   const orderedEntries = Object.entries(entries);
   if (sortByName) {
     orderedEntries.sort(([, first], [, second]) => first.name.localeCompare(second.name));
   }
 
-  orderedEntries.forEach(([code, item], index) => {
+  orderedEntries.forEach(([code, item]) => {
     const label = document.createElement("label");
-    label.style.animationDelay = Math.min(index * 12, 180) + "ms";
+    if (gridId === "countries") {
+      countrySearchTerms.set(label, [code, item.name, ...(item.aliases || [])].map(normalizeSearch));
+    }
 
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
@@ -106,30 +109,36 @@ function renderGrid(gridId, entries, settingKey, markerClass, markerText, sortBy
     name.title = item.name;
 
     label.append(checkbox, box, marker, name);
-    grid.appendChild(label);
+    rows.appendChild(label);
   });
+  grid.replaceChildren(rows);
 }
 
 function normalizeSearch(value) {
   return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
-function renderCountries() {
-  const query = normalizeSearch(countryQuery.trim());
-  const entries = Object.fromEntries(Object.entries(COUNTRY_DB).filter(([code, item]) => {
-    if (!query) return true;
-    return [code, item.name, ...(item.aliases || [])]
-      .some(value => normalizeSearch(value).includes(query));
-  }));
-
-  renderGrid("countries", entries, "hidden", "flag", item => item.flag, true);
-  $("country-empty").hidden = Object.keys(entries).length !== 0;
+function filterCountries() {
+  const query = normalizeSearch($("country-search").value.trim());
+  let matches = 0;
+  for (const [row, terms] of countrySearchTerms) {
+    const visible = !query || terms.some(term => term.includes(query));
+    if (row.hidden === visible) row.hidden = !visible;
+    if (visible) matches++;
+  }
+  $("country-empty").hidden = matches !== 0;
 }
 
-function renderAll() {
-  renderGrid("regions", REGION_DB, "hiddenRegions", "region-mark", item => item.mark);
-  renderCountries();
-  renderExceptions();
+function populatePanel(name) {
+  if (!settingsLoaded) return;
+  if (name === "regions" && !$("regions").firstElementChild) {
+    renderGrid("regions", REGION_DB, "hiddenRegions", "region-mark", item => item.mark);
+  } else if (name === "countries" && !countrySearchTerms.size) {
+    renderGrid("countries", COUNTRY_DB, "hidden", "flag", item => item.flag, true);
+    filterCountries();
+  } else if (name === "exceptions" && !$("exceptions").firstElementChild) {
+    renderExceptions();
+  }
 }
 
 function renderExceptions() {
@@ -173,6 +182,7 @@ function showPanel(name) {
     tab.tabIndex = active ? 0 : -1;
     $(tab.getAttribute("aria-controls")).hidden = !active;
   });
+  populatePanel(name);
 }
 
 const tabs = [...document.querySelectorAll(".filter-tab")];
@@ -192,7 +202,8 @@ tabs.forEach((tab, index) => {
 chrome.storage.sync.get(DEFAULTS, value => {
   settings = normalizeSettings(value);
   $("enabled").checked = settings.enabled;
-  renderAll();
+  settingsLoaded = true;
+  populatePanel(document.querySelector(".filter-tab.active").dataset.panel);
   refresh();
 });
 
@@ -249,12 +260,12 @@ $("exception-input").addEventListener("input", () => {
   $("exception-error").hidden = true;
 });
 
-$("country-search").addEventListener("input", event => {
-  countryQuery = event.target.value;
-  renderCountries();
-});
+$("country-search").addEventListener("input", filterCountries);
 
 $("clear").addEventListener("click", () => {
   save({ hidden: [], hiddenRegions: [] });
-  renderAll();
+  for (const checkbox of document.querySelectorAll(".grid input:checked")) {
+    checkbox.checked = false;
+    checkbox.closest("label").classList.remove("on");
+  }
 });

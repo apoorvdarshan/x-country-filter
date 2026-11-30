@@ -1,6 +1,6 @@
 # Privacy Policy — Country Filter for X
 
-**Last updated: November 29, 2026**
+**Last updated: December 1, 2026**
 
 Country Filter for X ("the extension") is a browser extension that hides posts
 in X/Twitter's recommended Home feeds on x.com, including X Pro at pro.x.com,
@@ -13,7 +13,7 @@ notifications, opened conversations and replies, profiles, or search results.
 server. It does not sell or share data with outside services.**
 
 - If you enable the separate AI reply account filter, the extension downloads the public username list from [Blocked for AI Reply](https://blockedforaireply.com/) on activation and hourly. The source receives a normal web request (including your IP address), without cookies, viewed usernames, or post contents. The downloaded list is cached locally and matched against post authors across X.
-- Choosing **Report to Blocked for AI Reply** opens that service with the selected public post URL in the link fragment and fills its form. The extension does not submit the form or supply your username. If you send it, the source receives the report under its own policies.
+- Choosing **Report with @blocked4aireply** opens X’s reply composer with the selected post ID and the mention. Pressing **Reply** publishes the tag from your X account with the visibility X allows. The list operator can see your username and the post you replied to when they review the mention.
 - Your settings (on/off states for the extension and account list, selected countries or regions, username
   exceptions, and followed-account protection preference) are stored using
   Chrome's built-in extension storage (`chrome.storage`), which stays in your
@@ -35,7 +35,7 @@ server. It does not sell or share data with outside services.**
   checks, and scoring happen locally in your browser.
 - The extension has no analytics, no tracking, no ads, and makes no network
   requests to any developer-controlled server. It cannot read your browsing
-  history and filters only on x.com, pro.x.com, and twitter.com. Its form helper runs on the list provider’s homepage for report links.
+  history and filters only on x.com, pro.x.com, and twitter.com.
 - To remain compatible when X rotates its private operation identifiers, the
   extension may read the URLs of resources already loaded by the current X tab
   and reuse observed `AboutAccountQuery` and `UserByScreenName` identifiers.

@@ -11,14 +11,14 @@ Live listing: https://chromewebstore.google.com/detail/country-filter-for-x-twit
 
 ## Build → Package
 
-Upload: `dist/country-filter-for-x-1.8.0.zip`
+Upload: `dist/country-filter-for-x-1.8.1.zip`
 
 Rebuild after any change under `store/`:
 
 ```sh
 mkdir -p dist
-cd store && zip -qr ../dist/country-filter-for-x-1.8.0.zip \
-  manifest.json report-menu.js report-form.js reply-list.js country-catalog.js countries.js detection.js feed.js account-location.js content.js content.css \
+cd store && zip -qr ../dist/country-filter-for-x-1.8.1.zip \
+  manifest.json report-menu.js reply-list.js country-catalog.js countries.js detection.js feed.js account-location.js content.js content.css \
   popup.html popup.js popup.css icons -x '.*'
 ```
 
@@ -44,7 +44,7 @@ Fields on the Package tab that need no action:
 4. Leave the optional AI replies filter off. Switch to Following, Notifications, an opened conversation, a profile, or search: those surfaces remain untouched.
 5. Back in a recommended Home feed, the signed-in account's own posts and posts mentioning it remain visible automatically. Username exceptions and accounts you follow remain visible too.
 6. Open the AI replies tab. Turn on “Hide listed AI reply accounts” and verify the download status. This filter works independently of country selections. Turn it off to restore listed posts.
-7. Open a post’s More menu and choose “Report to Blocked for AI Reply”. Verify the source form opens with the post link; do not send a test report.
+7. Open a reply’s More menu and choose “Report with @blocked4aireply”. Verify X opens a reply to that exact post with the tag filled in, then close the composer.
 8. Detection checks X's "Account based in" metadata first, then falls back to profile location and conservative on-page signals. Weak and conflicting evidence stays visible.
 ```
 
@@ -86,7 +86,7 @@ FEATURES
 • Works in X and X Pro's For You and selected topic feeds
 • Works in every X display language
 • Optional: hide posts and replies across X using the hourly updated list from Blocked for AI Reply (https://blockedforaireply.com/)
-• Open a post’s menu to report a suspected AI reply using the source’s prefilled form; you review and submit it yourself
+• Report a suspected AI reply from its menu. X fills in @blocked4aireply for you. Press Reply to send the report.
 • Confidence scoring reduces false positives
 • Live counts for selected regions and countries
 • “Clear countries & regions” resets location selections
@@ -117,7 +117,7 @@ English
 | Screenshot 2 (choices) | `store-assets/screenshot-2-choices-1280x800.png` | Countries tab showing search results and selections |
 | Screenshot 3 (exceptions) | `store-assets/screenshot-3-exceptions-1280x800.png` | signed-in account, followed accounts, and username exceptions |
 | Screenshot 4 (AI replies) | `store-assets/screenshot-4-ai-replies-1280x800.png` | optional community list and source credit |
-| Screenshot 5 (reporting) | `store-assets/screenshot-5-reporting-1280x800.png` | post menu report action and prefilled-form workflow |
+| Screenshot 5 (reporting) | `store-assets/screenshot-5-reporting-1280x800.png` | 1.8.0 artwork showing the former reporting workflow |
 | Small promo tile (optional) | — not made yet | 440×280 PNG, improves discovery placement |
 
 ### Global assets
@@ -141,12 +141,12 @@ English
 
 ## Privacy tab
 
-`alarms` schedules hourly refreshes of the optional public account list. The blockedforaireply.com host permission allows the extension worker to download `/api/usernames.txt` without cookies when enabled. No post contents or viewed handles are sent during refresh. A content script on the provider homepage fills the report form only when opened with a report link. Submission is manual.
+`alarms` schedules hourly refreshes of the optional public account list. The blockedforaireply.com host permission allows the extension worker to download `/api/usernames.txt` without cookies when enabled. No post contents or viewed handles are sent during refresh. Reporting opens X’s reply composer with the selected post ID and @blocked4aireply. Users send the reply themselves.
 
 ### Single purpose
 
 ```
-Filters posts on X and X Pro using selected countries or regions, or an optional community-maintained list of AI reply accounts. Users can open the list provider’s form to suggest an account for review.
+Filters posts on X and X Pro using selected countries or regions, or an optional community-maintained list of AI reply accounts. Users can tag @blocked4aireply in a reply on X to suggest an account for review.
 ```
 
 ### Permission justification — `storage`

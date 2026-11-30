@@ -23,7 +23,7 @@ and search results stay untouched by country filters.
 
 The separate **Hide listed AI reply accounts** switch hides posts and replies across X from usernames listed by [Blocked for AI Reply](https://blockedforaireply.com/). It is off by default and works without selecting a country. It takes precedence over country exceptions. While enabled, the extension downloads the public list on activation and hourly, matches authors locally, and keeps the last successful list if the source is unavailable. Turning it off restores posts; it never changes your X block list.
 
-To report a suspected automated reply, open the post’s **⋯** menu and choose **Report to Blocked for AI Reply**. The source’s review form opens with the post link filled in. You decide whether to submit; reporting does not immediately hide or list an account.
+To report a suspected automated reply, open that reply’s **⋯** menu and choose **Report with @blocked4aireply**. X opens a reply addressed to that specific post with the mention filled in. Press **Reply** to send it from your account. Blocked for AI Reply checks mentions hourly and reviews reports before adding accounts to the list.
 
 Need a country-filter override? Your signed-in account is always protected, so your own posts
 remain visible. Direct mentions of your username stay visible too. You can also

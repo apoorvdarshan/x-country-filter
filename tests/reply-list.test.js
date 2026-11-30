@@ -44,22 +44,57 @@ test("only enabled filters download; refresh replaces removed handles and surviv
   assert.deepEqual([...state.replyList], ["other"]);
 });
 
-test("report form prefills only a validated X permalink and never submits", () => {
-  const script = fs.readFileSync("report-form.js", "utf8");
-  const url = "https://x.com/example/status/12345";
-  const input = { dispatchEvent() {} };
-  let opened = 0;
-  const document = { querySelector(selector) {
-    if (selector === "button[data-report]") return { click() { opened++; } };
-    assert.equal(selector, "#report-url");
-    return input;
-  } };
-  for (const target of ["https://example.com/", url]) {
-    vm.runInNewContext(script, {
-      URLSearchParams, Event, document,
-      location: { hash: "#report-reply=" + encodeURIComponent(target) }
-    });
+test("report menu opens a tagged X reply to the selected post", () => {
+  const opened = [];
+  const menus = [];
+  const article = { querySelectorAll: () => timestamps };
+  const more = { closest: () => article, click() {} };
+  function timestamp(pathname, owner) {
+    const link = { pathname, closest: () => owner };
+    return { closest: () => link };
   }
-  assert.equal(opened, 1);
-  assert.equal(input.value, url);
+  const timestamps = [
+    timestamp("/example/status/100", {}), // Nested article by the same author.
+    timestamp("/other/status/200", article),
+    timestamp("/example/status/invalid", article)
+  ];
+  let onClick;
+  let onMutation;
+  let button;
+  let onReport;
+  const document = {
+    addEventListener(type, handler) { onClick = handler; },
+    querySelectorAll: () => menus,
+    createElement: () => ({
+      setAttribute() {}, prepend() {},
+      addEventListener(type, handler) { onReport = handler; }
+    })
+  };
+  vm.runInNewContext(fs.readFileSync("report-menu.js", "utf8"), {
+    document, URL, clearTimeout() {}, setTimeout() {},
+    MutationObserver: class {
+      constructor(fn) { onMutation = fn; }
+      observe() {}
+      disconnect() {}
+    },
+    chrome: { runtime: { getURL: path => path } },
+    XCF_DETECTION: { getAuthorHandle: () => "example" },
+    window: { open: (...args) => opened.push(args) }
+  });
+  const clickMore = () => onClick({ target: { closest: () => more } });
+  clickMore();
+  assert.equal(onMutation, undefined, "skip articles without their own valid permalink");
+
+  const id = "2125923307002470407";
+  timestamps.push(timestamp(`/Example/status/${id}/`, article));
+  clickMore();
+  menus.push({ querySelector: () => true, append(item) { button = item; } });
+  onMutation();
+  assert.equal(button.textContent, "Report with @blocked4aireply");
+  assert.equal(opened.length, 0);
+  onReport({ stopPropagation() {} });
+  assert.deepEqual(opened, [[
+    `https://x.com/intent/tweet?in_reply_to=${id}&text=%40blocked4aireply`,
+    "_blank", "noopener,noreferrer"
+  ]]);
 });

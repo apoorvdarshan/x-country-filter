@@ -313,7 +313,7 @@ assert.equal(
   fs.readFileSync("store/feed.js", "utf8"),
   "developer and store builds must share identical feed rules"
 );
-for (const file of ["popup.html", "popup.css", "popup.js", "reply-list.js", "report-form.js", "report-menu.js"]) {
+for (const file of ["popup.html", "popup.css", "popup.js", "reply-list.js", "report-menu.js"]) {
   assert.equal(
     fs.readFileSync(file, "utf8"),
     fs.readFileSync(`store/${file}`, "utf8"),
@@ -331,7 +331,7 @@ for (const url of [
 }
 for (const file of ["manifest.json", "store/manifest.json"]) {
   const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
-  assert.equal(manifest.version, "1.8.0");
+  assert.equal(manifest.version, "1.8.1");
   assert.equal(manifest.content_scripts[0].js[0], "country-catalog.js");
   const scripts = manifest.content_scripts[0].js;
   assert.ok(scripts.indexOf("feed.js") < scripts.indexOf("content.js"), "content.js depends on feed.js");

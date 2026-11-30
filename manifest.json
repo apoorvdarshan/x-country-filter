@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "X Country Filter",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "Hide posts from selected countries or regions in X's recommended Home feeds.",
   "homepage_url": "https://apoorvdarshan.com",
   "permissions": ["storage", "alarms"],
@@ -16,11 +16,6 @@
       "matches": ["https://x.com/*", "https://pro.x.com/*", "https://twitter.com/*"],
       "js": ["country-catalog.js", "countries.js", "detection.js", "feed.js", "account-location.js", "content.js", "report-menu.js"],
       "css": ["content.css"],
-      "run_at": "document_idle"
-    },
-    {
-      "matches": ["https://blockedforaireply.com/"],
-      "js": ["report-form.js"],
       "run_at": "document_idle"
     }
   ],

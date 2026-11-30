@@ -13,7 +13,7 @@ notifications, opened conversations and replies, profiles, or search results.
 server. It does not sell or share data with outside services.**
 
 - If you enable the separate AI reply account filter, the extension downloads the public username list from [Blocked for AI Reply](https://blockedforaireply.com/) on activation and hourly. The source receives a normal web request (including your IP address), without cookies, viewed usernames, or post contents. The downloaded list is cached locally and matched against post authors across X.
-- Choosing **Report with @blocked4aireply** opens X’s reply composer with the selected post ID and the mention. Pressing **Reply** publishes the tag from your X account with the visibility X allows. The list operator can see your username and the post you replied to when they review the mention.
+- Choosing **Report with @blocked4aireply** opens the selected post’s native reply composer on the current page and adds the mention. Pressing **Reply** publishes the tag from your X account with the visibility X allows. The list operator can see your username and the post you replied to when they review the mention.
 - Your settings (on/off states for the extension and account list, selected countries or regions, username
   exceptions, and followed-account protection preference) are stored using
   Chrome's built-in extension storage (`chrome.storage`), which stays in your

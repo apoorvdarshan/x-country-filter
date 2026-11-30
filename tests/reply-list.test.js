@@ -44,34 +44,63 @@ test("only enabled filters download; refresh replaces removed handles and surviv
   assert.deepEqual([...state.replyList], ["other"]);
 });
 
-test("report menu opens a tagged X reply to the selected post", () => {
-  const opened = [];
+function reportFixture({ draft = "", inline = false } = {}) {
   const menus = [];
-  const article = { querySelectorAll: () => timestamps };
+  const editors = [];
+  const listeners = {};
+  const edits = [];
+  const article = { querySelectorAll: selector => selector === "a[href] time" ? timestamps : replies };
   const more = { closest: () => article, click() {} };
   function timestamp(pathname, owner) {
     const link = { pathname, closest: () => owner };
     return { closest: () => link };
   }
   const timestamps = [
-    timestamp("/example/status/100", {}), // Nested article by the same author.
+    timestamp("/example/status/100", {}),
     timestamp("/other/status/200", article),
     timestamp("/example/status/invalid", article)
   ];
-  let onClick;
+  const id = "2125923307002470407";
+  const editor = {
+    textContent: draft,
+    closest(selector) { return selector.includes("contenteditable") || !inline ? this : null; },
+    focus() { document.activeElement = editor; }
+  };
+  const unrelated = { closest: () => null };
+  editors.push(unrelated);
+  if (inline) editors.push(editor);
+  const replies = [
+    { closest: () => ({}), click: () => assert.fail("nested reply selected") },
+    { closest: () => article, isConnected: true, click() {
+      state.replyClicks++;
+      if (inline) editor.focus();
+    } }
+  ];
   let onMutation;
-  let button;
   let onReport;
+  const state = {
+    replyClicks: 0, edits, timestamps,
+    mountEditor() { editors.push(editor); onMutation(); },
+    chooseReport() { onReport({ stopPropagation() {} }); }
+  };
   const document = {
-    addEventListener(type, handler) { onClick = handler; },
-    querySelectorAll: () => menus,
+    addEventListener(type, fn) { listeners[type] = fn; },
+    querySelector: () => null,
+    querySelectorAll: selector => selector === '[role="menu"]' ? menus : editors,
     createElement: () => ({
       setAttribute() {}, prepend() {},
-      addEventListener(type, handler) { onReport = handler; }
-    })
+      addEventListener(type, fn) { onReport = fn; }
+    }),
+    execCommand(command, ui, text) {
+      assert.equal(document.activeElement, editor);
+      assert.equal(command, "insertText");
+      edits.push(text);
+      return true;
+    }
   };
   vm.runInNewContext(fs.readFileSync("report-menu.js", "utf8"), {
-    document, URL, clearTimeout() {}, setTimeout() {},
+    document, AbortController, queueMicrotask, clearTimeout() {}, setTimeout() {},
+    location: { pathname: inline ? `/example/status/${id}` : "/home" },
     MutationObserver: class {
       constructor(fn) { onMutation = fn; }
       observe() {}
@@ -79,22 +108,42 @@ test("report menu opens a tagged X reply to the selected post", () => {
     },
     chrome: { runtime: { getURL: path => path } },
     XCF_DETECTION: { getAuthorHandle: () => "example" },
-    window: { open: (...args) => opened.push(args) }
+    window: { getSelection: () => ({ selectAllChildren() {}, collapseToEnd() {} }) }
   });
-  const clickMore = () => onClick({ target: { closest: () => more } });
+  const clickMore = () => listeners.click({ target: { closest: () => more } });
   clickMore();
   assert.equal(onMutation, undefined, "skip articles without their own valid permalink");
-
-  const id = "2125923307002470407";
   timestamps.push(timestamp(`/Example/status/${id}/`, article));
   clickMore();
-  menus.push({ querySelector: () => true, append(item) { button = item; } });
+  menus.push({ querySelector: () => true, append(item) {
+    assert.equal(item.textContent, "Report with @blocked4aireply");
+  } });
   onMutation();
-  assert.equal(button.textContent, "Report with @blocked4aireply");
-  assert.equal(opened.length, 0);
-  onReport({ stopPropagation() {} });
-  assert.deepEqual(opened, [[
-    `https://x.com/intent/tweet?in_reply_to=${id}&text=%40blocked4aireply`,
-    "_blank", "noopener,noreferrer"
-  ]]);
+  return state;
+}
+
+test("report uses the selected post's native reply button and newly mounted composer", () => {
+  const state = reportFixture();
+  state.chooseReport();
+  assert.equal(state.replyClicks, 1);
+  assert.deepEqual(state.edits, []);
+  state.mountEditor();
+  assert.deepEqual(state.edits, ["@blocked4aireply"]);
+});
+
+test("report appends to a focused inline reply draft and avoids duplicate mentions", () => {
+  for (const [draft, expected] of [["Existing draft", [" @blocked4aireply"]], ["@Blocked4AIReply", []]]) {
+    const state = reportFixture({ draft, inline: true });
+    state.chooseReport();
+    assert.equal(state.replyClicks, 1);
+    assert.deepEqual(state.edits, expected);
+  }
+});
+
+test("report skips a timeline cell recycled while its menu is open", () => {
+  const state = reportFixture();
+  state.timestamps.pop();
+  state.chooseReport();
+  assert.equal(state.replyClicks, 0);
+  assert.deepEqual(state.edits, []);
 });

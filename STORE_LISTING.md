@@ -11,13 +11,13 @@ Live listing: https://chromewebstore.google.com/detail/country-filter-for-x-twit
 
 ## Build → Package
 
-Upload: `dist/country-filter-for-x-1.8.1.zip`
+Upload: `dist/country-filter-for-x-1.8.2.zip`
 
 Rebuild after any change under `store/`:
 
 ```sh
 mkdir -p dist
-cd store && zip -qr ../dist/country-filter-for-x-1.8.1.zip \
+cd store && zip -qr ../dist/country-filter-for-x-1.8.2.zip \
   manifest.json report-menu.js reply-list.js country-catalog.js countries.js detection.js feed.js account-location.js content.js content.css \
   popup.html popup.js popup.css icons -x '.*'
 ```
@@ -44,7 +44,7 @@ Fields on the Package tab that need no action:
 4. Leave the optional AI replies filter off. Switch to Following, Notifications, an opened conversation, a profile, or search: those surfaces remain untouched.
 5. Back in a recommended Home feed, the signed-in account's own posts and posts mentioning it remain visible automatically. Username exceptions and accounts you follow remain visible too.
 6. Open the AI replies tab. Turn on “Hide listed AI reply accounts” and verify the download status. This filter works independently of country selections. Turn it off to restore listed posts.
-7. Open a reply’s More menu and choose “Report with @blocked4aireply”. Verify X opens a reply to that exact post with the tag filled in, then close the composer.
+7. Open a reply’s More menu and choose “Report with @blocked4aireply”. Verify X opens its native composer in the same tab for that exact post with the tag filled in, then close the composer.
 8. Detection checks X's "Account based in" metadata first, then falls back to profile location and conservative on-page signals. Weak and conflicting evidence stays visible.
 ```
 
@@ -141,7 +141,7 @@ English
 
 ## Privacy tab
 
-`alarms` schedules hourly refreshes of the optional public account list. The blockedforaireply.com host permission allows the extension worker to download `/api/usernames.txt` without cookies when enabled. No post contents or viewed handles are sent during refresh. Reporting opens X’s reply composer with the selected post ID and @blocked4aireply. Users send the reply themselves.
+`alarms` schedules hourly refreshes of the optional public account list. The blockedforaireply.com host permission allows the extension worker to download `/api/usernames.txt` without cookies when enabled. No post contents or viewed handles are sent during refresh. Reporting opens the selected post’s native reply composer on the current page and adds @blocked4aireply. Users send the reply themselves.
 
 ### Single purpose
 

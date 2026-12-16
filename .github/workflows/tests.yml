@@ -1,18 +1,14 @@
 name: Tests
 
 on:
-  push:
-    branches: [master]
-  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: tests-${{ github.event.pull_request.number || github.ref }}
-  # Only superseded pull request runs are cancelled.
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: tests-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   test:

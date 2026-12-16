@@ -180,7 +180,7 @@ The extension has no build-time dependencies. Run the regression suites with:
 node tests/detection.test.js && node tests/account-location.test.js && node tests/feed.test.js
 ```
 
-GitHub Actions runs the same suites on every push and pull request.
+Run the same suites manually in GitHub Actions under **Tests**.
 
 ## Limitations
 

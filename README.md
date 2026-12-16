@@ -15,36 +15,58 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e" alt="MIT license"></a>
 </p>
 
-Chrome extension (Manifest V3) that hides posts from countries or regions you pick in
-the recommended Home feeds on **x.com**, including **X Pro** at **pro.x.com**.
-It works in **For You** and selected topic tabs such as Software, Tech, and AI.
-The **Following** tab, notifications, opened conversations and replies, profiles,
-and search results stay untouched by country filters.
+Choose which countries or regions to hide in **For You** and Home topic tabs
+like Software, Tech, and AI. Country filters leave **Following**, notifications,
+opened conversations, profiles, and search results alone.
 
-The separate **Hide listed AI reply accounts** switch hides posts and replies across X from usernames listed by [Blocked for AI Reply](https://blockedforaireply.com/). It is off by default and works without selecting a country. It takes precedence over country exceptions. While enabled, the extension downloads the public list on activation and hourly, matches authors locally, and keeps the last successful list if the source is unavailable. Turning it off restores posts; it never changes your X block list.
+## Try it in Chrome
 
-To report a suspected automated reply, open that reply’s **⋯** menu and choose **Report with @blocked4aireply**. X opens its native reply composer on the current page, addressed to that post with the mention filled in. Press **Reply** to send it from your account. Blocked for AI Reply checks mentions hourly and reviews reports before adding accounts to the list.
+1. [Install from the Chrome Web Store](https://chromewebstore.google.com/detail/country-filter-for-x-twit/cocohplmilpblbkoikolbhakjipccioa) and open [X](https://x.com/home) or [X Pro](https://pro.x.com/) while signed in.
+2. Click **X Country Filter** in Chrome’s extensions menu. Search **Countries** for a single country or choose a group under **Regions**. Changes save automatically.
+3. In **Exceptions**, leave **Accounts you follow** on to keep their posts in recommendations. To keep another author visible, enter their username and click **Add**.
+4. Open **For You**. Use the switch at the top of the popup to compare your feed with all filters on or off. **Clear countries & regions** removes just the location selections.
 
-Need a country-filter override? Your signed-in account is always protected, so your own posts
-remain visible. Direct mentions of your username stay visible too. You can also
-add X usernames under **Exceptions**, or leave **Accounts you follow** enabled.
-All four override every country and region filter.
+<p align="center">
+  <img src="store-assets/screenshot-1-hero-1280x800.png" width="100%" alt="Country Filter for X hides posts from chosen countries and regions in the For You feed">
+</p>
+
+## Which posts get hidden?
+
+| Filter | Where it works | What it hides |
+| --- | --- | --- |
+| **Countries** and **Regions** | Recommended Home feeds | Confident location matches, subject to your exceptions. |
+| **AI replies** (off by default) | Posts and replies across X | Authors on the community list, even if they’re covered by country exceptions. |
+
+Country filters always keep your own posts and direct mentions of you visible.
+They also skip saved usernames and, when protected, accounts you follow.
+
+**Country or region?** Choose **India** to hide India matches. Choose **South Asia**
+to also hide other countries in that group and accounts X labels only as
+`Account based in: South Asia`. X’s location is an estimate, so a match
+doesn’t establish anyone’s nationality or current residence.
 
 The searchable catalog covers 249 countries and areas across 10 regions. Its
 geographic grouping is based on the [United Nations M49 standard](https://unstats.un.org/unsd/methodology/m49/overview/)
 and adapted to the extension's region labels, with Taiwan and Kosovo included
 for labels commonly shown on X.
 
-Support the project: [star it on GitHub](https://github.com/apoorvdarshan/x-country-filter),
-[report an issue](https://github.com/apoorvdarshan/x-country-filter/issues/new),
-[follow @apoorvdarshan on X](https://x.com/apoorvdarshan), or
-[vote on Product Hunt](https://www.producthunt.com/products/country-filter-for-x-2).
+### Optional AI reply filter
 
-## See it in action
+Under **AI replies**, turn on **Hide listed AI reply accounts** to match usernames
+against [Blocked for AI Reply](https://blockedforaireply.com/). This works even
+with no countries selected. The extension downloads the public list when enabled
+and hourly thereafter, matches authors locally, and keeps the last successful
+list if an update fails. Turning it off restores posts hidden by this filter.
+Your X block list never changes.
 
-<p align="center">
-  <img src="store-assets/screenshot-1-hero-1280x800.png" width="100%" alt="Country Filter for X hides posts from chosen countries and regions in the For You feed">
-</p>
+**Reporting a reply:** Choose **⋯ → Report with @blocked4aireply** on the reply.
+X opens its reply composer on the same page with the mention filled in.
+**Pressing Reply publishes the mention from your X account** with the visibility
+X allows. Blocked for AI Reply checks mentions hourly and reviews reports
+before adding accounts.
+
+<details>
+<summary>See the country picker, exceptions, AI reply settings, and report menu</summary>
 
 <table>
   <tr>
@@ -65,21 +87,7 @@ Support the project: [star it on GitHub](https://github.com/apoorvdarshan/x-coun
   </tr>
 </table>
 
-## Install
-
-**[Install from the Chrome Web Store →](https://chromewebstore.google.com/detail/country-filter-for-x-twit/cocohplmilpblbkoikolbhakjipccioa)**
-— the one-click option.
-
-> The extension checks X's public "Account based in" metadata through your
-> logged-in X session, then falls back to conservative local signals. See
-> [How detection works](#how-detection-works).
-
-### Install (developer mode)
-
-1. Open `chrome://extensions`
-2. Turn on **Developer mode** (top right)
-3. Click **Load unpacked** and select this folder (`x-country-filter`)
-4. Open x.com or pro.x.com (logged in), click the extension icon, check the countries you want gone
+</details>
 
 ## How detection works
 
@@ -114,11 +122,12 @@ if you follow that author. For replies surfaced in a recommended feed, the
 extension checks the displayed reply author—not the parent or quoted account—so
 a reply from someone you follow stays visible even when its parent is blocked.
 
-Selecting a region suppresses both accounts whose X metadata shows that broad
-region and exact countries assigned to it. For example, selecting South Asia
-suppresses both `Account based in: South Asia` and exact India detections.
+## Privacy and X session access
 
-## About the API access ("cookies")
+Filtering runs in your browser. Chrome stores your preferences in extension
+sync storage. The optional list download exposes your IP address to the list host;
+it sends no cookies, viewed usernames, or post contents. See the
+[privacy policy](PRIVACY.md) for storage and reporting details.
 
 - Requests go directly to X's `/i/api/...` endpoints from the X page. The
   browser attaches your existing X session; nothing is sent to the developer.
@@ -163,7 +172,19 @@ suppresses both `Account based in: South Asia` and exact India detections.
   `cellInnerDiv`, `primaryColumn`), the selectors in `feed.js`, `content.js`,
   and `detection.js` need updating.
 
-## Customizing
+## Install from source
+
+This Manifest V3 extension needs no build step.
+
+```sh
+git clone https://github.com/apoorvdarshan/x-country-filter.git
+```
+
+Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**,
+and select the cloned `x-country-filter` folder. Refresh any open X or X Pro
+tabs, then [choose your filters](#try-it-in-chrome).
+
+### Customizing
 
 - Add/edit the complete country list and region membership: `country-catalog.js`
 - Add richer per-country signals: `countries.js` — `places` (profile-location matching),
@@ -172,12 +193,15 @@ suppresses both `Account based in: South Asia` and exact India detections.
 - Adjust which feeds, tabs, and profile columns are recognized: `feed.js`
 - After editing files, hit the reload icon on `chrome://extensions` and refresh x.com
 
-## Development
+### Development
 
-The extension has no build-time dependencies. Run the regression suites with:
+From the repository root, run all four suites with Node.js LTS:
 
 ```sh
-node tests/detection.test.js && node tests/account-location.test.js && node tests/feed.test.js
+node tests/detection.test.js &&
+node tests/account-location.test.js &&
+node tests/feed.test.js &&
+node --test tests/reply-list.test.js
 ```
 
 Run the same suites manually in GitHub Actions under **Tests**.
@@ -198,6 +222,13 @@ Run the same suites manually in GitHub Actions under **Tests**.
 - Profile-location fallback is user-written free text and may be empty or false
 - Detection is deliberately conservative; uncertain posts remain visible
 - X can change its private web API, so account lookup remains best-effort
+
+## Support
+
+Support the project: [star it on GitHub](https://github.com/apoorvdarshan/x-country-filter),
+[report an issue](https://github.com/apoorvdarshan/x-country-filter/issues/new),
+[follow @apoorvdarshan on X](https://x.com/apoorvdarshan), or
+[vote on Product Hunt](https://www.producthunt.com/products/country-filter-for-x-2).
 
 ## License
 

@@ -11,6 +11,46 @@ Live listing: https://chromewebstore.google.com/detail/country-filter-for-x-twit
 
 ## Build → Package
 
+### Authorized releases
+
+Run `python3 scripts/release.py check` locally with Python 3.10+ and Node.js 22+.
+It runs the extension tests and builds an in-memory ZIP from the explicit file
+list. Check the permissions, privacy policy, store disclosures, package contents
+and release notes before approving a release. Update the file list and tests
+when the extension changes.
+
+For store operations, use the existing keyless publisher configuration:
+set `CWS_PUBLISHER_ID`, `CWS_SERVICE_ACCOUNT` and `CWS_IMPERSONATOR` in the
+environment from the publisher record. The signed-in gcloud account must
+already be able to impersonate that service account. The script obtains
+short-lived tokens in memory. GitHub publication requires authenticated `gh`.
+
+1. Push the reviewed commit and matching `vX.Y.Z` tag. Both write commands
+   require a clean checkout at the exact remote tag. Replace `vX.Y.Z` below
+   with the actual version. Only run one release at a time.
+2. Check the dashboard for an existing draft or upload first. With explicit
+   authorization, `python3 scripts/release.py submit --reviewed-tag vX.Y.Z`
+   uploads a newer package and submits it for normal review with automatic
+   publication on approval. It stops on warnings or an unconfirmed upload.
+3. Run `python3 scripts/release.py live` to check the publisher, item, full
+   public rollout and actual Chrome download. This step is read-only and can
+   be repeated while waiting for approval or propagation.
+4. After publication, run `python3 scripts/release.py github --reviewed-tag vX.Y.Z --notes /path/to/notes.md`
+   with reviewed notes outside the checkout. This repeats the live check
+   before creating the GitHub Release and adding the store link. Use Chrome
+   for the installable package. The extension includes X’s public web-client
+   bearer token, so this step skips a separate ZIP upload.
+
+If submission fails or times out, inspect the dashboard before taking any
+further action. The script records each upload attempt under the Git common
+directory as `chrome-upload-X.Y.Z`. Remove that marker only after confirming
+Chrome received nothing. If a draft exists, verify the package and resolve
+it in the dashboard. For an approved release, retry only the read-only check
+and the GitHub step. Check for an existing GitHub release or draft before
+retrying; the script never overwrites one.
+
+### Manual packaging
+
 Upload: `dist/country-filter-for-x-1.8.2.zip`
 
 Rebuild after any change under `store/`:
